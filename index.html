@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>RipperGameStore</title>
+<style>
+body { font-family: Arial; background:#111; color:white; margin:0; }
+header { text-align:center; padding:20px; font-size:28px; font-weight:bold; }
+.container { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:20px; padding:20px; }
+.game { background:#1e1e1e; padding:10px; text-align:center; border-radius:10px; }
+.game img { width:100%; height:250px; object-fit:cover; border-radius:8px; }
+button { padding:8px; margin-top:8px; cursor:pointer; background:orange; border:none; font-weight:bold; }
+.top { text-align:right; padding:10px 20px; }
+footer { text-align:center; padding:20px; background:#000; }
+a { color:orange; text-decoration:none; }
+</style>
+</head>
+<body>
+
+<header>🎮 RipperGameStore</header>
+
+<div class="top">
+<a href="cart.html"><button>🛒 View Cart</button></a>
+</div>
+
+<div class="container">
+
+<div class="game"><img src="images/gta5.png"><h3>GTA 5</h3><p>₹499</p><button onclick="addToCart('GTA 5 - ₹499')">Add to Cart</button></div>
+
+<div class="game"><img src="images/detroit-become-human.png"><h3>Detroit Become Human</h3><p>₹399</p><button onclick="addToCart('Detroit Become Human - ₹399')">Add to Cart</button></div>
+
+<div class="game"><img src="images/forza-horizon-5.png"><h3>Forza Horizon 5</h3><p>₹550</p><button onclick="addToCart('Forza Horizon 5 - ₹550')">Add to Cart</button></div>
+
+<div class="game"><img src="images/spiderman-remastered.png"><h3>Spider-Man Remastered</h3><p>₹399</p><button onclick="addToCart('Spider-Man Remastered - ₹399')">Add to Cart</button></div>
+
+<div class="game"><img src="images/spiderman-miles-morales.png"><h3>Spider-Man Miles Morales</h3><p>₹399</p><button onclick="addToCart('Spider-Man Miles Morales - ₹399')">Add to Cart</button></div>
+
+<div class="game"><img src="images/spiderman2.png"><h3>Spider-Man 2</h3><p>₹599</p><button onclick="addToCart('Spider-Man 2 - ₹599')">Add to Cart</button></div>
+
+<div class="game"><img src="images/elden-ring.png"><h3>Elden Ring</h3><p>₹550</p><button onclick="addToCart('Elden Ring - ₹550')">Add to Cart</button></div>
+
+<div class="game"><img src="images/elden-ring-night-reign.png"><h3>Elden Ring Night Reign</h3><p>₹499</p><button onclick="addToCart('Elden Ring Night Reign - ₹499')">Add to Cart</button></div>
+
+<div class="game"><img src="images/ghost-of-tsushima.png"><h3>Ghost of Tsushima</h3><p>₹399</p><button onclick="addToCart('Ghost of Tsushima - ₹399')">Add to Cart</button></div>
+
+<div class="game"><img src="images/god-of-war.png"><h3>God of War</h3><p>₹330</p><button onclick="addToCart('God of War - ₹330')">Add to Cart</button></div>
+
+<div class="game"><img src="images/god-of-war-ragnarok.png"><h3>God of War Ragnarok</h3><p>₹390</p><button onclick="addToCart('God of War Ragnarok - ₹390')">Add to Cart</button></div>
+
+<div class="game"><img src="images/mk1.png"><h3>Mortal Kombat 1</h3><p>₹299</p><button onclick="addToCart('Mortal Kombat 1 - ₹299')">Add to Cart</button></div>
+
+<div class="game"><img src="images/mk11.png"><h3>Mortal Kombat 11</h3><p>₹299</p><button onclick="addToCart('Mortal Kombat 11 - ₹299')">Add to Cart</button></div>
+
+<div class="game"><img src="images/tekken8.png"><h3>Tekken 8</h3><p>₹440</p><button onclick="addToCart('Tekken 8 - ₹440')">Add to Cart</button></div>
+
+<div class="game"><img src="images/black-myth-wukong.png"><h3>Black Myth Wukong</h3><p>Coming Soon</p></div>
+
+<div class="game"><img src="images/mw3.png"><h3>Call of Duty MW3</h3><p>Coming Soon</p></div>
+
+</div>
+
+<footer>
+<p><a href="terms.html">Terms & Conditions</a></p>
+</footer>
+
+<script>
+function addToCart(game){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push(game);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert("Added to cart!");
+}
+</script>
+
+</body>
+</html>
